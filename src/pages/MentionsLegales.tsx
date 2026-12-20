@@ -54,9 +54,11 @@ const MentionsLegales = () => {
                   <h2 className="text-2xl font-bold text-card-foreground mb-4">
                     3. Hébergement
                   </h2>
-                  <p className="text-muted-foreground">
-                    Ce site est hébergé par Lovable (Lovable Technologies).
-                  </p>
+                  <div className="space-y-4 text-muted-foreground">
+                    <p><strong className="text-card-foreground">Hébergeur :</strong> Cloudflare, Inc.</p>
+                    <p><strong className="text-card-foreground">Adresse :</strong> 101 Townsend Street, San Francisco, CA 94107, États-Unis</p>
+                    <p><strong className="text-card-foreground">Téléphone :</strong> +1 (650) 319-8930</p>
+                  </div>
                 </div>
 
                 <div>
@@ -113,7 +115,7 @@ const MentionsLegales = () => {
 
                 <div className="pt-8 border-t border-border">
                   <p className="text-muted-foreground text-sm">
-                    Dernière mise à jour : Janvier 2026
+                    Dernière mise à jour : Décembre 2026
                   </p>
                 </div>
               </div>

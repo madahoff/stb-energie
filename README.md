@@ -1,74 +1,42 @@
-# Welcome to your Lovable project
+# STB énergie
 
-## Project info
+Site vitrine de STB énergie (Solution Technique du Bâtiment), électricien à Marseille : [stb-energie.fr](https://stb-energie.fr).
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Technologies
 
-## How can I edit this code?
+- Vite, TypeScript, React
+- Tailwind CSS, shadcn/ui
+- EmailJS (formulaire de contact)
+- Cloudflare Workers (hébergement)
 
-There are several ways of editing your application.
+## Développement
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Prérequis : Node.js 22 ou plus récent et pnpm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+git clone https://github.com/madahoff/stb-energie.git
+cd stb-energie
+pnpm install
+pnpm dev
 ```
 
-**Edit a file directly in GitHub**
+Le site est alors disponible sur http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Variables d'environnement
 
-**Use GitHub Codespaces**
+Le formulaire de contact utilise les variables suivantes, à définir dans `.env.local` (valeurs disponibles sur le [tableau de bord EmailJS](https://dashboard.emailjs.com)) :
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- `VITE_EMAILJS_PUBLIC_KEY`
+- `VITE_EMAILJS_SERVICE_ID`
+- `VITE_EMAILJS_TEMPLATE_NOTIFICATION`
+- `VITE_EMAILJS_TEMPLATE_AUTOREPLY`
 
-## What technologies are used for this project?
+## Scripts
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-# stb-energie
+| Commande | Rôle |
+| --- | --- |
+| `pnpm dev` | Serveur de développement |
+| `pnpm build` | Build de production dans `dist/` |
+| `pnpm lint` | Analyse ESLint |
+| `pnpm preview` | Build puis exécution locale avec Wrangler |
+| `pnpm run deploy` | Build puis déploiement sur Cloudflare Workers |

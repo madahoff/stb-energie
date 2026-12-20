@@ -201,9 +201,6 @@ importers:
       globals:
         specifier: ^15.15.0
         version: 15.15.0
-      lovable-tagger:
-        specifier: ^1.1.13
-        version: 1.1.13(vite@6.4.2(@types/node@22.19.7)(jiti@1.21.7))
       postcss:
         specifier: ^8.5.6
         version: 8.5.6
@@ -2343,11 +2340,6 @@ packages:
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
-
-  lovable-tagger@1.1.13:
-    resolution: {integrity: sha512-RBEYDxao7Xf8ya29L0cd+ocE7Gs80xPOIOwwck65Hoie8YDKViuXi3UYV14DoNWIvaJ7WVPf7SG3cc844nFqGA==}
-    peerDependencies:
-      vite: '>=5.0.0 <8.0.0'
 
   lucide-react@0.462.0:
     resolution: {integrity: sha512-NTL7EbAao9IFtuSivSZgrAh4fZd09Lr+6MTkqIxuHaH2nnYiYIzXPo06cOxHg9wKLdj6LL8TByG4qpePqwgx/g==}
@@ -4851,15 +4843,6 @@ snapshots:
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
-
-  lovable-tagger@1.1.13(vite@6.4.2(@types/node@22.19.7)(jiti@1.21.7)):
-    dependencies:
-      esbuild: 0.25.12
-      tailwindcss: 3.4.19
-      vite: 6.4.2(@types/node@22.19.7)(jiti@1.21.7)
-    transitivePeerDependencies:
-      - tsx
-      - yaml
 
   lucide-react@0.462.0(react@18.3.1):
     dependencies:
