@@ -1,13 +1,15 @@
-import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 
 const PolitiqueConfidentialite = () => {
   return (
     <>
-      <Helmet>
-        <title>Politique de Confidentialité | STB énergie</title>
-        <meta name="description" content="Politique de confidentialité et protection des données personnelles - STB énergie, électricien à Marseille." />
-      </Helmet>
+      <Seo
+        title="Politique de confidentialité | STB énergie"
+        description="Politique de confidentialité de STB énergie : données collectées, finalités, durée de conservation et exercice de vos droits."
+        path="/politique-confidentialite"
+        breadcrumbs={[{ name: 'Politique de confidentialité', path: '/politique-confidentialite' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-16 relative overflow-hidden">

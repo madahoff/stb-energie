@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import emailjs from '@emailjs/browser';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -73,13 +73,12 @@ const Contact = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact | STB énergie - Électricien à Marseille</title>
-        <meta
-          name="description"
-          content="Contactez STB énergie pour vos projets électriques à Marseille. Devis, intervention rapide. Tél: 06 52 55 62 09"
-        />
-      </Helmet>
+      <Seo
+        title="Contact et demande de devis | STB énergie"
+        description="Contactez STB énergie, électricien à Salon-de-Provence : 06 52 55 62 09, du lundi au vendredi de 9h à 17h. Intervention dans toute la région PACA."
+        path="/contact"
+        breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-20 relative overflow-hidden">
@@ -88,7 +87,7 @@ const Contact = () => {
           <div className="container-custom relative z-10">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-                Parlons de votre <span className="text-accent">projet</span>
+                Parlons de votre <span className="text-accent">projet électrique</span>
               </h1>
               <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
                 Notre équipe est à votre disposition pour répondre à toutes vos questions

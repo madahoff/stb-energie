@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
-import logoStb from '@/assets/logo-stb.jpeg';
+import { services, servicePath } from '@/data/services';
+import logoStb from '@/assets/logo-stb-small.webp';
 
 const Footer = () => {
   return (
@@ -17,6 +18,9 @@ const Footer = () => {
               <img
                 src={logoStb}
                 alt="STB énergie"
+                width={384}
+                height={256}
+                loading="lazy"
                 className="h-16 w-auto object-contain bg-primary-foreground rounded-lg p-2"
               />
               <p className="text-primary-foreground/70 text-sm leading-relaxed">
@@ -34,7 +38,7 @@ const Footer = () => {
 
             {/* Quick links */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-primary-foreground">Navigation</h4>
+              <h2 className="text-lg font-semibold mb-6 text-primary-foreground">Navigation</h2>
               <ul className="space-y-3">
                 {[
                   { name: 'Accueil', href: '/' },
@@ -56,20 +60,16 @@ const Footer = () => {
 
             {/* Services */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-primary-foreground">Nos Services</h4>
+              <h2 className="text-lg font-semibold mb-6 text-primary-foreground">Nos Services</h2>
               <ul className="space-y-3">
-                {[
-                  'Électricité générale',
-                  'VMC & Chauffage',
-                  'Climatisation',
-                  'Domotique',
-                  'Borne de recharge véhicule',
-                  'Réseaux',
-                  'Contrôle d\'accès',
-                  'Alarme & Sécurité',
-                ].map((service) => (
-                  <li key={service}>
-                    <span className="text-primary-foreground/70 text-sm">{service}</span>
+                {services.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      to={servicePath(service.slug)}
+                      className="text-primary-foreground/70 hover:text-accent transition-colors text-sm"
+                    >
+                      {service.title}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -77,7 +77,7 @@ const Footer = () => {
 
             {/* Contact */}
             <div>
-              <h4 className="text-lg font-semibold mb-6 text-primary-foreground">Contact</h4>
+              <h2 className="text-lg font-semibold mb-6 text-primary-foreground">Contact</h2>
               <ul className="space-y-4">
                 <li>
                   <a
@@ -108,7 +108,7 @@ const Footer = () => {
           {/* Bottom bar */}
           <div className="py-6 border-t border-primary-foreground/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-primary-foreground/50 text-sm">
-              © {new Date().getFullYear()} STB énergie. Tous droits réservés.
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> STB énergie. Tous droits réservés.
             </p>
             <div className="flex gap-6">
               <Link to="/mentions-legales" className="text-primary-foreground/50 hover:text-accent text-sm transition-colors">

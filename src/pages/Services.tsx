@@ -1,78 +1,12 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 import { Button } from '@/components/ui/button';
-import {
-  Zap, Thermometer, Home, Wifi, Shield, Phone as PhoneIcon,
-  ArrowRight, CheckCircle2, Building2, Hospital, Lightbulb,
-  Cable, Bell, Lock, Snowflake, Plug
-} from 'lucide-react';
+import { Home, ArrowRight, CheckCircle2, Building2, Hospital } from 'lucide-react';
+import { services, servicePath } from '@/data/services';
 
-const courantFort = [
-  {
-    icon: Zap,
-    title: 'Électricité Générale',
-    description: 'Installation, rénovation, dépannage et mise aux normes de vos installations électriques. ',
-    features: ['Tableaux éléctriques', 'Cheminement ', 'Appareillage', 'Câblage'],
-  },
-  {
-    icon: Thermometer,
-    title: 'VMC & Chauffage',
-    description: 'Systèmes de ventilation mécanique contrôlée et solutions de chauffage électrique performantes et économiques.',
-    features: ['VMC simple flux', 'VMC double flux', 'Radiateurs électriques', 'Plancher chauffant'],
-  },
-  {
-    icon: Lightbulb,
-    title: 'Éclairage',
-    description: 'Conception et installation de systèmes d\'éclairage en solutions économiques.',
-    features: ['Éclairage intérieur', 'Éclairage extérieur', 'Automatisation', 'Mise en valeur'],
-  },
-  {
-    icon: Home,
-    title: 'Domotique',
-    description: 'Automatisation et contrôle intelligent de votre habitat pour plus de confort, de sécurité et d\'économies d\'énergie.',
-    features: ['Gestion éclairage', 'Volets roulants', 'Thermostat connecté'],
-  },
-  {
-    icon: Snowflake,
-    title: 'Climatisation',
-    description: 'Climatisation réversible, pompes à chaleur et systèmes gainables pour un confort thermique optimal en toute saison.',
-    features: ['Clim réversible', 'Pompe à chaleur', 'Gainable', 'Entretien'],
-  },
-  {
-    icon: Plug,
-    title: 'Bornes de recharge véhicules',
-    description: 'Installation de bornes de recharge pour véhicules électriques et hybrides, à domicile ou en entreprise.',
-    features: ['Borne domicile', 'Borne entreprise', 'Mise aux normes', 'Conseil'],
-  },
-];
-
-const courantFaible = [
-  {
-    icon: Lock,
-    title: 'Contrôle d\'accès',
-    description: 'Systèmes d\'interphonie, vidéophonie et contrôle d\'accès pour sécuriser vos locaux professionnels et résidentiels.',
-    features: ['Interphone', 'Vidéophone', 'Badges', 'Digicodes'],
-  },
-  {
-    icon: Wifi,
-    title: 'Réseaux',
-    description: 'Installation de réseaux téléphoniques et informatiques structurés pour particuliers et entreprises.',
-    features: ['Câblage RJ45', 'Baies de brassage'],
-  },
-  {
-    icon: Bell,
-    title: 'Alarme Intrusion',
-    description: 'Systèmes d\'alarme anti-intrusion pour protéger vos biens et votre famille, avec télésurveillance possible.',
-    features: ['Détecteurs', 'Centrale d\'alarme', 'Télésurveillance', 'Application mobile'],
-  },
-  {
-    icon: Shield,
-    title: 'Alarme Incendie',
-    description: 'Systèmes de sécurité incendie conformes aux normes, essentiels pour les ERP et établissements de santé.',
-    features: ['Détecteurs fumée', 'Centrale incendie', 'Sirène', 'Conformité ERP'],
-  },
-];
+const courantFort = services.filter((service) => service.category === 'Courant Fort');
+const courantFaible = services.filter((service) => service.category === 'Courant Faible');
 
 const sectors = [
   {
@@ -95,13 +29,12 @@ const sectors = [
 const Services = () => {
   return (
     <>
-      <Helmet>
-        <title>Nos Services | STB énergie - Électricité, Domotique, Sécurité</title>
-        <meta
-          name="description"
-          content="Découvrez tous nos services électriques : courant fort, courant faible, domotique, alarme, VMC. Interventions à Marseille et région PACA."
-        />
-      </Helmet>
+      <Seo
+        title="Services : électricité, clim, domotique, alarme | STB énergie"
+        description="Électricité générale, climatisation, VMC, domotique, bornes de recharge, réseaux et alarmes : tous nos services à Salon-de-Provence, Marseille et en PACA."
+        path="/services"
+        breadcrumbs={[{ name: 'Services', path: '/services' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-20 relative overflow-hidden">
@@ -111,12 +44,13 @@ const Services = () => {
             <div className="text-center">
 
               <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-                Nos <span className="text-accent">services</span>
+                Nos services <span className="text-accent">d'électricité</span>
               </h1>
               <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
                 Secteurs d'intervention : domestique et tertiaire.
                 <br />
-                Nous proposons des solutions techniques et économiques pour vos installations.
+                Nous proposons des solutions techniques et économiques pour vos installations
+                à Salon-de-Provence, Marseille et dans toute la région PACA.
               </p>
             </div>
           </div>
@@ -190,7 +124,9 @@ const Services = () => {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold text-card-foreground mb-3">
-                        {service.title}
+                        <Link to={servicePath(service.slug)} className="hover:text-accent transition-colors">
+                          {service.title}
+                        </Link>
                       </h3>
                       <p className="text-muted-foreground mb-4">{service.description}</p>
                       <div className="grid grid-cols-2 gap-2">
@@ -201,6 +137,14 @@ const Services = () => {
                           </div>
                         ))}
                       </div>
+                      <Link
+                        to={servicePath(service.slug)}
+                        aria-label={`En savoir plus : ${service.title}`}
+                        className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-foreground hover:text-accent transition-colors"
+                      >
+                        En savoir plus
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -233,7 +177,9 @@ const Services = () => {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-bold text-card-foreground mb-3">
-                        {service.title}
+                        <Link to={servicePath(service.slug)} className="hover:text-accent transition-colors">
+                          {service.title}
+                        </Link>
                       </h3>
                       <p className="text-muted-foreground mb-4">{service.description}</p>
                       <div className={`grid gap-2 ${service.features.length > 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -244,6 +190,14 @@ const Services = () => {
                           </div>
                         ))}
                       </div>
+                      <Link
+                        to={servicePath(service.slug)}
+                        aria-label={`En savoir plus : ${service.title}`}
+                        className="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-foreground hover:text-accent transition-colors"
+                      >
+                        En savoir plus
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
                   </div>
                 </div>

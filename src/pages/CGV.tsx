@@ -1,13 +1,15 @@
-import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 
 const CGV = () => {
   return (
     <>
-      <Helmet>
-        <title>Conditions Générales de Vente | STB énergie</title>
-        <meta name="description" content="Conditions générales de vente (CGV) de STB énergie - Solution Technique du Bâtiment, électricien à Marseille." />
-      </Helmet>
+      <Seo
+        title="Conditions générales de vente | STB énergie"
+        description="Conditions générales de vente (CGV) de STB énergie : contrat, assurances et garanties, exécution et réception des travaux, paiement et litiges."
+        path="/cgv"
+        breadcrumbs={[{ name: 'Conditions générales de vente', path: '/cgv' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-16 relative overflow-hidden">

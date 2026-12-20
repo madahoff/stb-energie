@@ -1,12 +1,12 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 import { Button } from '@/components/ui/button';
 import {
   Users, Award, Shield, Clock, CheckCircle2, Building2,
   Heart, Target, ArrowRight, FileCheck
 } from 'lucide-react';
-import logoStb from '@/assets/logo-stb.jpeg';
+import logoStb from '@/assets/logo-stb.webp';
 
 const values = [
   {
@@ -49,13 +49,12 @@ const teamQualities = [
 const Entreprise = () => {
   return (
     <>
-      <Helmet>
-        <title>Notre Entreprise | STB énergie - 30 ans d'expertise électrique</title>
-        <meta
-          name="description"
-          content="Découvrez STB énergie, entreprise d'électricité à Marseille depuis 30 ans. Expertise technique, qualifications professionnelles et engagement qualité."
-        />
-      </Helmet>
+      <Seo
+        title="Entreprise d'électricité, 30 ans d'expérience | STB énergie"
+        description="Découvrez STB énergie : une équipe qualifiée et 30 ans d'expérience en électricité, pour les particuliers et les professionnels de la région PACA."
+        path="/entreprise"
+        breadcrumbs={[{ name: 'Entreprise', path: '/entreprise' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-20 relative overflow-hidden">
@@ -64,7 +63,7 @@ const Entreprise = () => {
           <div className="container-custom relative z-10">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
-                Solution Technique <span className="text-accent">du Bâtiment</span>
+                STB énergie, Solution Technique <span className="text-accent">du Bâtiment</span>
               </h1>
               <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
                 Énergie, technique et sécurité depuis plus de 30 ans.
@@ -81,6 +80,9 @@ const Entreprise = () => {
                 <span className="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-semibold uppercase tracking-wider mb-4">
                   Qui sommes-nous
                 </span>
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+                  Votre entreprise <span className="text-accent">d'électricité</span>
+                </h2>
 
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p>
@@ -110,7 +112,7 @@ const Entreprise = () => {
 
               <div className="relative">
                 <div className="bg-white rounded-xl p-0 relative overflow-hidden aspect-square">
-                  <img src={logoStb} alt="STB Logo" className="h-full w-full object-contain" />
+                  <img src={logoStb} alt="Logo STB énergie, Solutions Techniques du Bâtiment" width={960} height={640} className="h-full w-full object-contain" />
                 </div>
               </div>
             </div>

@@ -40,3 +40,11 @@ Le formulaire de contact utilise les variables suivantes, à définir dans `.env
 | `pnpm lint` | Analyse ESLint |
 | `pnpm preview` | Build puis exécution locale avec Wrangler |
 | `pnpm run deploy` | Build puis déploiement sur Cloudflare Workers |
+
+## SEO
+
+- `src/components/seo/Seo.tsx` : titre, description, URL canonique, Open Graph et données structurées de chaque page.
+- `src/config/site.ts` : coordonnées de l'entreprise utilisées pour le SEO.
+- `src/data/services.ts` : contenu des services ; chaque entrée crée une page `/services/<slug>`.
+- `src/config/paths.ts` : pages prérendues et listées dans le sitemap. **Toute nouvelle route doit y être ajoutée**, sinon elle répondra 404 en production.
+- `build/prerender.ts` : génère au build le HTML de chaque page, `sitemap.xml` et `404.html`.

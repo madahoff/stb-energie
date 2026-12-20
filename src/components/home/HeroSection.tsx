@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Shield, Award, Clock } from 'lucide-react';
-import logoStb from '@/assets/logo-stb.jpeg';
+import logoStb from '@/assets/logo-stb.webp';
 
 const HeroSection = () => {
   return (
@@ -37,6 +37,9 @@ const HeroSection = () => {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight">
               Solutions Techniques{' '}
               <span className="text-accent">du Bâtiment</span>
+              <span className="block mt-4 text-xl md:text-2xl font-semibold leading-snug">
+                Votre électricien à Salon-de-Provence, Marseille et en région PACA
+              </span>
             </h1>
 
             <p className="text-lg text-primary-foreground/80 max-w-lg leading-relaxed">
@@ -91,7 +94,13 @@ const HeroSection = () => {
 
           {/* Visual element */}
           <div className="bg-white rounded-xl p-0 relative overflow-hidden aspect-square">
-            <img src={logoStb} alt="STB Logo" className="h-full w-full object-contain" />
+            <img
+              src={logoStb}
+              alt="STB, Solutions Techniques du Bâtiment : énergie, technique et sécurité"
+              width={960}
+              height={640}
+              className="h-full w-full object-contain"
+            />
           </div>
         </div>
       </div>

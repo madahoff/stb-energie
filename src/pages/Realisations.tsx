@@ -1,6 +1,6 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 import { Button } from '@/components/ui/button';
 import {
   Building2, Hospital, Home, Briefcase, ArrowRight,
@@ -80,13 +80,12 @@ const stats = [
 const Realisations = () => {
   return (
     <>
-      <Helmet>
-        <title>Nos Réalisations | STB énergie - Projets électriques à Marseille</title>
-        <meta
-          name="description"
-          content="Découvrez nos réalisations : installations électriques pour hôpitaux, bureaux, commerces et particuliers à Marseille et région PACA."
-        />
-      </Helmet>
+      <Seo
+        title="Nos réalisations | STB énergie"
+        description="Découvrez nos réalisations : installations électriques pour établissements de santé, bureaux, commerces et particuliers."
+        path="/realisations"
+        noindex
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-20 relative overflow-hidden">

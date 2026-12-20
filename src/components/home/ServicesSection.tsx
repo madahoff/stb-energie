@@ -1,53 +1,62 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Zap, Wifi, Shield, Thermometer, Home, ArrowRight, DoorOpen, Snowflake, Plug } from 'lucide-react';
+import { servicePath } from '@/data/services';
 
 const services = [
   {
     icon: Zap,
     title: 'Électricité Générale',
+    slug: 'electricite-generale',
     description: 'Installation, rénovation et mise aux normes de vos installations électriques domestiques et tertiaires.',
     category: 'Courant Fort',
   },
   {
     icon: Thermometer,
     title: 'VMC & Chauffage',
+    slug: 'vmc-chauffage',
     description: 'Systèmes de ventilation et solutions de chauffage électrique performantes et économiques.',
     category: 'Courant Fort',
   },
   {
     icon: Snowflake,
     title: 'Climatisation',
+    slug: 'climatisation',
     description: 'Climatisation réversible, pompes à chaleur, gainables ...',
     category: 'Courant Fort',
   },
   {
     icon: Plug,
     title: 'Bornes de recharge véhicules',
+    slug: 'borne-recharge-vehicule-electrique',
     description: 'Installation de bornes de recharge pour véhicules électriques à domicile ou en entreprise.',
     category: 'Courant Fort',
   },
   {
     icon: Home,
     title: 'Domotique',
+    slug: 'domotique',
     description: 'Automatisation et contrôle intelligent de votre habitat pour plus de confort et d\'économie.',
     category: 'Courant Fort',
   },
   {
     icon: DoorOpen,
     title: 'Contrôle d\'accès',
+    slug: 'controle-acces',
     description: 'Interphones, vidéophones et systèmes de contrôle d\'accès pour sécuriser votre habitat et vos locaux.',
     category: 'Courant Faible',
   },
   {
     icon: Shield,
     title: 'Alarme & Sécurité',
+    slug: 'alarme-intrusion',
     description: 'Alarme intrusion, alarme incendie et systèmes de surveillance pour votre protection.',
     category: 'Courant Faible',
   },
   {
     icon: Wifi,
     title: 'Réseaux',
+    slug: 'reseaux-informatiques',
     description: 'Installation de réseaux téléphoniques et informatiques pour particuliers et entreprises.',
     category: 'Courant Faible',
   },
@@ -79,9 +88,10 @@ const ServicesSection = () => {
         {/* Services grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {services.map((service, index) => (
-            <div
+            <Link
               key={service.title}
-              className="group bg-card rounded-3xl p-8 shadow-stb-sm hover:shadow-stb-lg transition-all duration-300 border border-border/50 hover:border-accent/30"
+              to={servicePath(service.slug)}
+              className="group block bg-card rounded-3xl p-8 shadow-stb-sm hover:shadow-stb-lg transition-all duration-300 border border-border/50 hover:border-accent/30"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Category badge */}
@@ -104,7 +114,7 @@ const ServicesSection = () => {
               <p className="text-muted-foreground text-sm leading-relaxed">
                 {service.description}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
 

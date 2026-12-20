@@ -1,13 +1,15 @@
-import { Helmet } from 'react-helmet-async';
 import Layout from '@/components/layout/Layout';
+import Seo from '@/components/seo/Seo';
 
 const MentionsLegales = () => {
   return (
     <>
-      <Helmet>
-        <title>Mentions Légales | STB énergie</title>
-        <meta name="description" content="Mentions légales du site STB énergie - Solution Technique du Bâtiment, électricien à Marseille." />
-      </Helmet>
+      <Seo
+        title="Mentions légales | STB énergie"
+        description="Mentions légales du site STB énergie, Solution Technique du Bâtiment : éditeur, hébergeur, propriété intellectuelle et responsabilité."
+        path="/mentions-legales"
+        breadcrumbs={[{ name: 'Mentions légales', path: '/mentions-legales' }]}
+      />
       <Layout>
         {/* Hero section */}
         <section className="bg-primary py-16 relative overflow-hidden">

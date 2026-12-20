@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import logoStb from '@/assets/logo-stb.jpeg';
+import logoStb from '@/assets/logo-stb-small.webp';
 
 const navigation = [
   { name: 'Accueil', href: '/' },
@@ -51,6 +51,8 @@ const Header = () => {
             <img
               src={logoStb}
               alt="STB énergie - Solution Technique du Bâtiment"
+              width={384}
+              height={256}
               className={`w-auto object-contain transition-all duration-300 ${isScrolled ? 'h-14' : 'h-24'}`}
             />
           </Link>
@@ -83,7 +85,8 @@ const Header = () => {
             type="button"
             className={`lg:hidden p-2 transition-colors text-primary`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -103,7 +106,7 @@ const Header = () => {
                   to={item.href}
                   className={`px-4 py-3 text-sm font-medium uppercase tracking-wider rounded-lg transition-colors ${location.pathname === item.href
                     ? 'bg-accent/20 text-accent'
-                    : 'text-primary-foreground/80 hover:bg-primary-foreground/10'
+                    : 'text-primary/80 hover:bg-primary/10'
                     }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
@@ -111,7 +114,7 @@ const Header = () => {
                 </Link>
               ))}
               <div className="px-4 pt-4 flex flex-col gap-3">
-                <a href="tel:0652556209" className="flex items-center gap-2 text-primary-foreground/80">
+                <a href="tel:0652556209" className="flex items-center gap-2 text-primary/80">
                   <Phone className="w-4 h-4" />
                   <span>06 52 55 62 09</span>
                 </a>
